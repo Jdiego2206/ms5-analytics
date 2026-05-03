@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+
+  ingest-ms1:
+    build:
+      context: ./ingest
+    container_name: readme_ingest_ms1
+    environment:
+      INGEST_SCRIPT: ingest_ms1.py
+      MS1_URL: ${MS1_URL}
+      INGEST_JWT_TOKEN: ${INGEST_JWT_TOKEN}
+      ANALYTICS_AWS_ACCESS_KEY_ID: ${ANALYTICS_AWS_ACCESS_KEY_ID}
+      ANALYTICS_AWS_SECRET_ACCESS_KEY: ${ANALYTICS_AWS_SECRET_ACCESS_KEY}
+      ANALYTICS_AWS_SESSION_TOKEN: ${ANALYTICS_AWS_SESSION_TOKEN}
+      ANALYTICS_AWS_REGION: ${ANALYTICS_AWS_REGION}
+      ANALYTICS_AWS_BUCKET_NAME: ${ANALYTICS_AWS_BUCKET_NAME}
+    restart: "no"
+
+  ingest-ms2:
+    build:
+      context: ./ingest
+    container_name: readme_ingest_ms2
+    environment:
+      INGEST_SCRIPT: ingest_ms2.py
+      MS2_URL: ${MS2_URL}
+      INGEST_JWT_TOKEN: ${INGEST_JWT_TOKEN}
+      ANALYTICS_AWS_ACCESS_KEY_ID: ${ANALYTICS_AWS_ACCESS_KEY_ID}
+      ANALYTICS_AWS_SECRET_ACCESS_KEY: ${ANALYTICS_AWS_SECRET_ACCESS_KEY}
+      ANALYTICS_AWS_SESSION_TOKEN: ${ANALYTICS_AWS_SESSION_TOKEN}
+      ANALYTICS_AWS_REGION: ${ANALYTICS_AWS_REGION}
+      ANALYTICS_AWS_BUCKET_NAME: ${ANALYTICS_AWS_BUCKET_NAME}
+    restart: "no"
+
+  ingest-ms3:
+    build:
+      context: ./ingest
+    container_name: readme_ingest_ms3
+    environment:
+      INGEST_SCRIPT: ingest_ms3.py
+      MS3_URL: ${MS3_URL}
+      INGEST_JWT_TOKEN: ${INGEST_JWT_TOKEN}
+      ANALYTICS_AWS_ACCESS_KEY_ID: ${ANALYTICS_AWS_ACCESS_KEY_ID}
+      ANALYTICS_AWS_SECRET_ACCESS_KEY: ${ANALYTICS_AWS_SECRET_ACCESS_KEY}
+      ANALYTICS_AWS_SESSION_TOKEN: ${ANALYTICS_AWS_SESSION_TOKEN}
+      ANALYTICS_AWS_REGION: ${ANALYTICS_AWS_REGION}
+      ANALYTICS_AWS_BUCKET_NAME: ${ANALYTICS_AWS_BUCKET_NAME}
+    restart: "no"
+
+  ms5-analytics:
+    build:
+      context: ./ms5_analytics
+    container_name: readme_ms5
+    ports:
+      - "8005:8005"
+    environment:
+      ANALYTICS_AWS_ACCESS_KEY_ID: ${ANALYTICS_AWS_ACCESS_KEY_ID}
+      ANALYTICS_AWS_SECRET_ACCESS_KEY: ${ANALYTICS_AWS_SECRET_ACCESS_KEY}
+      ANALYTICS_AWS_SESSION_TOKEN: ${ANALYTICS_AWS_SESSION_TOKEN}
+      ANALYTICS_AWS_REGION: ${ANALYTICS_AWS_REGION}
+      ANALYTICS_AWS_BUCKET_NAME: ${ANALYTICS_AWS_BUCKET_NAME}
+      ATHENA_S3_OUTPUT: ${ATHENA_S3_OUTPUT}
+      ATHENA_DATABASE: ${ATHENA_DATABASE}
+    restart: unless-stopped
